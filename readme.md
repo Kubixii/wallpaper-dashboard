@@ -4,6 +4,6 @@ PC client was also created (with the help of AI) that helps detecting resolution
 
 It is my second "try" of such "system" but this time built more thoughtful of the actual functionality both in the development and usability standpoint. Made as mono-repo with both backend an frontend as opposed to my previous "attempt" in 
 
-(Wallpaper dashboard backend)[https://github.com/Kubixii/wallpaper-dashboard-back]
+https://github.com/Kubixii/wallpaper-dashboard-back
 
-(Wallpaper dashboard frontend)[https://github.com/Kubixii/wallpaper-dashboard-front]
+https://github.com/Kubixii/wallpaper-dashboard-front
