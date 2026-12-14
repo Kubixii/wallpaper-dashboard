@@ -1,0 +1,10 @@
+@let items = thumbnails();
+@for (thumbnail of items; track $index) {
+  <div
+    class="thumbnail-container"
+    [class.selected]="form().value.staticImageConfig === thumbnail.targetWallpaperPath"
+    (click)="select(thumbnail.targetWallpaperPath)"
+  >
+    <img [src]="thumbnail.thumbnailPath" />
+  </div>
+}

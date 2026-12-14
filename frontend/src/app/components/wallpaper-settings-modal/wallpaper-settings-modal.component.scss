@@ -1,0 +1,5 @@
+@use 'colors' as colors;
+.modal-forms {
+  padding: 16px;
+  border-top: solid colors.$app-color-disabled-primary 1px;
+}

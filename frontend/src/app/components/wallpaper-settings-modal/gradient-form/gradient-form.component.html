@@ -1,0 +1,64 @@
+<div class="gradient-preview" [style.background]="gradient()"></div>
+<div
+  class="gradient-form-container"
+  [style.flex-direction]="colorPickerOpened() ? 'row' : 'column'"
+>
+  <form [formGroup]="form()" class="form">
+    <app-input-number
+      [min]="0"
+      [max]="360"
+      [hasArrows]="true"
+      label="Rotation"
+      formControlName="rotation"
+    />
+
+    <app-input-list
+      formControlName="gradient"
+      [label]="'Gradient configuration'"
+      [rowControlsFactory]="gradientItemFactory"
+    >
+      <ng-template let-context let-formGroup="formGroup">
+        <form
+          [formGroup]="formGroup"
+          class="list-form"
+          [class.is-editing]="colorPickerParams()?.value?.id === formGroup.value.id"
+        >
+          <app-input-text
+            appHexFormat
+            label="HEX"
+            formControlName="color"
+            (focus)="setColorPickerParams(formGroup)"
+          />
+          <app-input-number
+            label="Percent"
+            [min]="0"
+            [max]="100"
+            [hasArrows]="true"
+            formControlName="percent"
+            (focus)="setColorPickerParams(formGroup)"
+          />
+          <button
+            appButton
+            type="button"
+            class="app-button-icon"
+            (click)="openColorPicker(formGroup)"
+          >
+            <img [src]="EYEDROPPER" />
+          </button>
+        </form>
+      </ng-template>
+    </app-input-list>
+  </form>
+
+  @if (colorPickerOpened()) {
+    <div class="color-picker-container">
+      <app-input-color-picker
+        [initialColor]="colorPickerParams()?.value?.color ?? ''"
+        (emitColor)="updateColor($event)"
+      />
+      <button appButton class="app-button-text close-button" (click)="closeColorPicker()">
+        Close color picker
+      </button>
+    </div>
+  }
+</div>

@@ -1,0 +1,130 @@
+@use 'colors' as colors;
+
+.actions-modal-container {
+  padding: 12px 0;
+  display: flex;
+  gap: 24px;
+  max-height: 600px;
+}
+
+.actions-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 80px;
+  gap: 12px;
+  padding-right: 24px;
+
+  &.narrow {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 80px;
+    width: fit-content;
+    border-right: solid colors.$app-color-primary 1px;
+  }
+}
+
+.invalid {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 16px;
+  height: 16px;
+  background-color: rgba(colors.$app-color-danger, 0.8);
+  backdrop-filter: blur(2px);
+  border-radius: 50%;
+  animation: pulse 1s linear infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.action-tile {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-shadow: 0 0 1px 1px colors.$app-color-disabled-primary;
+  padding: 16px 24px;
+  width: 100px;
+  height: 50px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: box-shadow 0.1s ease-in;
+
+  &.selected {
+    box-shadow: 0 0 1px 2px colors.$app-color-primary;
+  }
+
+  &--add {
+    display: flex;
+    gap: 12px;
+    justify-content: baseline;
+
+    span {
+      display: block;
+    }
+
+    img {
+      width: 20px;
+      display: block;
+    }
+  }
+}
+
+.action-form {
+  width: 100%;
+}
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.topic-row {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+
+  span {
+    width: fit-content;
+  }
+
+  .topic-input {
+    display: flex;
+    flex-grow: 1;
+  }
+}
+
+.buttons {
+  margin-top: 12px;
+  display: flex;
+  justify-content: end;
+}
+
+.delete-button {
+  display: flex;
+  margin-right: auto;
+}
+
+.dropdown-row {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  vertical-align: center;
+  align-items: center;
+}
+
+.icon-img > img {
+  display: block;
+}

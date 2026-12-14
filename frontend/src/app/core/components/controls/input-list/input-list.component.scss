@@ -1,0 +1,111 @@
+@use 'colors' as colors;
+
+.label {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: solid colors.$app-color-secondary 1px;
+  width: 100%;
+}
+
+.controls-row {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  width: 100%;
+}
+
+.bar {
+  border-top: solid colors.$app-color-secondary 1px;
+  margin: 0 auto;
+  width: 85%;
+  justify-content: center;
+
+  &:first-child {
+    border-top: none;
+  }
+}
+
+.controls-container {
+  padding: 0 8px;
+  width: 100%;
+}
+
+.delete-button {
+  display: flex;
+  margin-left: auto;
+  align-self: center;
+  width: fit-content;
+
+  & > img {
+    display: block;
+  }
+}
+
+.add-button-container {
+  display: flex;
+  justify-content: center;
+}
+
+.app-button-text {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  align-items: center;
+
+  & > svg {
+    margin-top: 2px;
+    color: colors.$app-color-primary;
+  }
+}
+
+.errors-container {
+  color: rgba(colors.$app-color-danger, 0.7);
+  left: 8px;
+  bottom: -18px;
+  width: calc(100% - 16px);
+  white-space: nowrap;
+}
+
+.error-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row-appear {
+  animation: row-appear 0.25s ease-in;
+}
+
+@keyframes row-appear {
+  from {
+    transform: translateY(-8px);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.row-disappear {
+  animation: row-disappear 0.15s ease-in;
+}
+
+@keyframes row-disappear {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-16px);
+    opacity: 0;
+  }
+}

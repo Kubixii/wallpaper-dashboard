@@ -1,0 +1,19 @@
+@let control = ngControl;
+<input
+  type="text"
+  placeholder=""
+  [class]="{ 'text-input': true, hasError: control?.errors, isDisabled: control?.disabled }"
+  [value]="value()"
+  [disabled]="disabled"
+  (input)="onInput($event)"
+  (focus)="focus.emit($event)"
+  (blur)="onBlur()"
+/>
+<div class="title">{{ label() }}</div>
+@if (control?.errors) {
+  <div class="errors-container" [title]="control?.errors?.['error']">
+    <p class="error-text">
+      {{ control?.errors?.['error'] }}
+    </p>
+  </div>
+}

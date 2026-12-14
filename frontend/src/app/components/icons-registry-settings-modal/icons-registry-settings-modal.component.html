@@ -1,0 +1,31 @@
+<app-modal>
+  <app-modal-content
+    [title]="'Icons registry'"
+    [confirmButtonLabel]="'Close'"
+    [hasDismiss]="false"
+    (dismiss)="instance.reject()"
+    (confirm)="instance.resolve()"
+  >
+    <ng-template #modalContent>
+      <div class="icons">
+        @for (icon of iconList(); track icon.id) {
+          <div
+            class="icon-wrapper"
+            [class.selected]="selectedIcon()?.id === icon.id"
+            (click)="select(icon)"
+          >
+            <app-shortcut-cell [icon]="icon" [isReadonly]="true" />
+            <button
+              appButton
+              [disabled]="selectedIcon()?.id !== icon.id"
+              class="app-button-text--danger delete-button"
+              (click)="confirmDelete(icon.id)"
+            >
+              Delete
+            </button>
+          </div>
+        }
+      </div>
+    </ng-template>
+  </app-modal-content>
+</app-modal>

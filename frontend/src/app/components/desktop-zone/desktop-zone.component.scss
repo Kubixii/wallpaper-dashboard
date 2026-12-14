@@ -1,0 +1,44 @@
+@use 'colors' as colors;
+
+:host {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--gap, 0px);
+  justify-content: center;
+  align-items: flex-start;
+  width: var(--zone-width);
+  height: var(--zone-height);
+  padding-top: var(--gap, 0px);
+  box-sizing: border-box;
+}
+
+.grid-cell {
+  position: relative;
+  width: var(--cell-width);
+  height: var(--cell-height);
+  box-sizing: border-box;
+  will-change: transform;
+  transition:
+    background-color 0.1s ease,
+    border-color 0.1s ease;
+  // box-shadow: 0 0 1px 1px red;
+}
+
+.is-edit-mode {
+  box-shadow: 0 0 1px 1px transparent;
+
+  &:hover {
+    background-color: rgba(colors.$app-color-disabled-primary, 0.2);
+  }
+}
+
+.grid-cell.drag-target-hover {
+  background-color: rgba(0, 123, 255, 0.15);
+  box-shadow: 0 0 2px 2px #007bff;
+}
+
+.cdk-drag-dragging {
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}

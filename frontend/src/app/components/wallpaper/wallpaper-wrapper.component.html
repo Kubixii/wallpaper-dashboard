@@ -1,0 +1,18 @@
+@let config = wallpaperConfig();
+@if (config) {
+  @let current = config.currentWallpaperConfig;
+  @switch (current) {
+    @case (WallpaperType.COLOR) {
+      <app-wallpaper-static-color [config]="config[current]" />
+    }
+    @case (WallpaperType.GRADIENT) {
+      <app-wallpaper-gradient [config]="config[current]" />
+    }
+    @case (WallpaperType.STATIC_IMAGE) {
+      <app-wallpaper-static-image [config]="config[current]" />
+    }
+    @case (WallpaperType.SLIDESHOW) {
+      <app-wallpaper-slideshow [config]="config[current]" />
+    }
+  }
+}

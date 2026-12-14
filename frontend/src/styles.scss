@@ -1,0 +1,27 @@
+@use './app/core/directives/button/button.directive.scss' as app-button;
+
+* > {
+  @include app-button.app-button;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: 400;
+  interpolate-size: allow-keywords;
+}
+
+:root {
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}

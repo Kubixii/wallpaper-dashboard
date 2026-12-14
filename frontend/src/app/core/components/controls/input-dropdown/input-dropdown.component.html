@@ -1,0 +1,61 @@
+@let control = ngControl;
+<div
+  cdkOverlayOrigin
+  #trigger="cdkOverlayOrigin"
+  class="dropdown-input"
+  [class.is-opened]="isOpened()"
+  (click)="toggleDropdown()"
+>
+  @if (hasContent()) {
+    <ng-container *ngTemplateOutlet="templateRef(); context: { $implicit: value() }" />
+  } @else {
+    <span>{{ value()?.label || '&#8203;' }}</span>
+  }
+</div>
+<div class="title" [class.has-value]="hasValue()">{{ label() }}</div>
+
+<div class="icon">
+  @if (!hasValue()) {
+    @if (!isOpened()) {
+      <img [src]="CARET_DOWN" (click)="openDropdown($event)" />
+    } @else {
+      <img [src]="CARET_UP" (click)="closeDropdown($event)" />
+    }
+  } @else {
+    <img [src]="CLOSE_ICON" (click)="clearSelected($event)" />
+  }
+</div>
+
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="trigger"
+  [cdkConnectedOverlayOpen]="isOpened()"
+  [cdkConnectedOverlayWidth]="trigger.elementRef.nativeElement.offsetWidth"
+  (overlayOutsideClick)="isOpened.set(false)"
+>
+  <div class="dropdown-list" [class.is-opened]="isOpened()" [animate.enter]="'dropdown-list-open'">
+    <ul>
+      @if (hasContent()) {
+        @for (item of possibleValues(); track $index) {
+          <li (click)="onInput(item)">
+            <ng-container *ngTemplateOutlet="templateRef(); context: { $implicit: item }" />
+          </li>
+        }
+      } @else {
+        @for (item of possibleValues(); track item.value) {
+          <li (click)="onInput(item)">
+            {{ item.label }}
+          </li>
+        }
+      }
+    </ul>
+  </div>
+</ng-template>
+
+@if (control?.errors) {
+  <div class="errors-container" [title]="control?.errors?.['error']">
+    <p class="error-text">
+      {{ control?.errors?.['error'] }}
+    </p>
+  </div>
+}

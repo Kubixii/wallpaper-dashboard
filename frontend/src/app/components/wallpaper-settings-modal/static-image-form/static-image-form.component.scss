@@ -1,0 +1,48 @@
+@use 'colors' as colors;
+@use '_images' as images;
+
+:host {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(1fr);
+  gap: 16px;
+}
+
+.thumbnail-container {
+  position: relative;
+  cursor: pointer;
+  transition: box-shadow 0.1s ease-in;
+
+  & > img {
+    display: block;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: -12px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    overflow: hidden;
+
+    background-color: rgba(colors.$app-color-primary, 0.9);
+    background-image: url(images.$img-check-circle);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    opacity: 0;
+    transition: opacity 0.1s ease-in;
+    pointer-events: none;
+  }
+
+  &.selected {
+    box-shadow: 0 0 1px 3px colors.$app-color-primary;
+
+    &::before {
+      opacity: 1;
+    }
+  }
+}

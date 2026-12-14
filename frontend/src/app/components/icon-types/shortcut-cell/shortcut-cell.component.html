@@ -1,0 +1,6 @@
+@let iconData = icon();
+<img class="cell-image" [src]="iconData.iconBase64" [alt]="iconData.name" />
+<span class="cell-name">{{ iconData.name }}</span>
+@if (iconData.invalid) {
+  <div class="invalid"></div>
+}

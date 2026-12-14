@@ -1,0 +1,18 @@
+@let data = cellData();
+@if (data) {
+  @switch (cellType()) {
+    @case (CellContentType.SHORTCUT) {
+      <app-shortcut-cell
+        [isPlaceholder]="isPlaceholder()"
+        [icon]="$any(data)"
+        [(iconSingleClicked)]="cellClicked"
+      />
+    }
+    @case (CellContentType.FOLDER) {
+      <app-folder-cell [folder]="$any(data)" />
+    }
+    @default {
+      <div></div>
+    }
+  }
+}

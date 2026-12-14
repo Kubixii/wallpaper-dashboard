@@ -1,0 +1,19 @@
+<div
+  class="context-menu"
+  [style.left.px]="context.x"
+  [style.top.px]="context.y"
+  [animate.enter]="animationDirection() === 'up' ? 'slide-up' : 'slide-down'"
+>
+  @for (menuItem of context.menuItems; track menuItem.id) {
+    <div class="menu-item" [animate.enter]="'appear'" (click)="menuItemClicked(menuItem)">
+      <div class="menu-item--icon-container">
+        @if (menuItem.invalid) {
+          <div class="invalid"></div>
+        } @else if (menuItem.icon) {
+          <img class="menu-item--icon" [src]="menuItem.icon" />
+        }
+      </div>
+      <span class="menu-item--label">{{ menuItem.label }}</span>
+    </div>
+  }
+</div>

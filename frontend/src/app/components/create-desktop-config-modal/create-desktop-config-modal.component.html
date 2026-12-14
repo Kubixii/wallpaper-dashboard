@@ -1,0 +1,41 @@
+<app-modal>
+  <app-modal-content
+    [title]="'Generate desktop config'"
+    [confirmButtonLabel]="'Generate'"
+    (dismiss)="instance.reject()"
+    (confirm)="instance.resolve()"
+  >
+    <ng-template #modalContent>
+      <form [formGroup]="formGroup">
+        <div class="resolution-config-row">
+          <app-input-number [label]="'Width'" formControlName="availableWidth" />
+          <img [ngSrc]="CLOSE_ICON" width="16" height="16" [alt]="'close'" />
+          <app-input-number [label]="'Height'" formControlName="availableHeight" />
+        </div>
+        <div class="zones-config">
+          <app-input-list
+            formControlName="zones"
+            [label]="'Zones'"
+            [rowControlsFactory]="zoneConfigFactory"
+          >
+            <ng-template let-context let-formGroup="formGroup">
+              <form [formGroup]="formGroup">
+                <div class="zone-width-row">
+                  <app-input-number [label]="'Zone width'" formControlName="zoneWidth" />
+                </div>
+                <div class="cell-dimensions-row">
+                  <app-input-number [label]="'Cell base width'" formControlName="baseWidth" />
+                  <app-input-number [label]="'Cell base height'" formControlName="baseHeight" />
+                </div>
+                <div class="cell-meta-row">
+                  <app-input-number [label]="'Cell scale'" formControlName="scale" />
+                  <app-input-number [label]="'Gap between cells'" formControlName="gap" />
+                </div>
+              </form>
+            </ng-template>
+          </app-input-list>
+        </div>
+      </form>
+    </ng-template>
+  </app-modal-content>
+</app-modal>

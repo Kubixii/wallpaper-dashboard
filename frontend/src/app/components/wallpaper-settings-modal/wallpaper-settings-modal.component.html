@@ -1,0 +1,38 @@
+<app-modal>
+  <app-modal-content
+    [title]="'Wallpaper settings'"
+    [confirmButtonLabel]="'Save'"
+    (dismiss)="instance.reject()"
+    (confirm)="confirm()"
+  >
+    <ng-template #modalContent>
+      @if (form) {
+        <form [formGroup]="form">
+          <div class="radio-row">
+            <app-input-radio
+              label="Wallpaper type"
+              [config]="radioConfig"
+              formControlName="currentWallpaperConfig"
+            />
+            <div class="modal-forms">
+              @switch (form.value.currentWallpaperConfig) {
+                @case (wallpaperType.COLOR) {
+                  <app-static-color-form [form]="form" />
+                }
+                @case (wallpaperType.GRADIENT) {
+                  <app-gradient-form [form]="form.controls[wallpaperType.GRADIENT]" />
+                }
+                @case (wallpaperType.STATIC_IMAGE) {
+                  <app-static-image-form [form]="form" />
+                }
+                @case (wallpaperType.SLIDESHOW) {
+                  <app-slideshow-form [form]="form.controls[wallpaperType.SLIDESHOW]" />
+                }
+              }
+            </div>
+          </div>
+        </form>
+      }
+    </ng-template>
+  </app-modal-content>
+</app-modal>

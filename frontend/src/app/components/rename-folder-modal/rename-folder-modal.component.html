@@ -1,0 +1,20 @@
+<app-modal>
+  <app-modal-content
+    [title]="'Rename folder'"
+    [confirmButtonLabel]="'Rename'"
+    (dismiss)="instance.reject()"
+    (confirm)="confirm()"
+  >
+    <ng-template #modalContent>
+      <span
+        >Current name:
+        <span class="current-name">{{ context.targetCell.content_data?.name }}</span></span
+      >
+      <div class="content">
+        <form [formGroup]="form">
+          <app-input-text [label]="'New icon name'" formControlName="name" />
+        </form>
+      </div>
+    </ng-template>
+  </app-modal-content>
+</app-modal>

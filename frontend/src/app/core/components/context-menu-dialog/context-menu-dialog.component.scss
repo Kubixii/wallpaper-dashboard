@@ -1,0 +1,121 @@
+@use 'colors' as colors;
+
+:host {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+.context-menu {
+  position: absolute;
+  border-radius: 8px;
+  background-color: rgba(colors.$app-color-white, 0.6);
+  border: solid colors.$app-color-disabled-primary 1px;
+  backdrop-filter: blur(2px);
+
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.menu-item {
+  padding: 10px 14px;
+  border-bottom: solid colors.$app-color-disabled-secondary 1px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+
+  &--icon-container {
+    width: 20px;
+  }
+
+  &--icon {
+    display: block;
+    width: 100%;
+  }
+
+  &--label {
+    justify-self: flex-end;
+  }
+
+  &:last-of-type {
+    border-bottom: solid transparent 1px;
+  }
+
+  &:hover {
+    background-color: colors.$app-color-disabled-secondary;
+  }
+}
+
+.appear {
+  animation: appear 0.1s ease-in;
+}
+
+@keyframes appear {
+  from {
+    border-bottom: solid transparent 1px;
+  }
+  to {
+    border-bottom: solid colors.$app-color-disabled-secondary 1px;
+  }
+}
+
+.slide-up {
+  animation: slide-in-up 0.05s ease-in;
+}
+
+.slide-down {
+  animation: slide-in-down 0.05s ease-in;
+}
+
+@keyframes slide-in-up {
+  from {
+    transform: translateY(5px);
+    border: solid transparent 1px;
+    opacity: 0.8;
+  }
+  to {
+    transform: translateY(0);
+    border: solid colors.$app-color-disabled-primary 1px;
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-down {
+  from {
+    transform: translateY(-5px);
+    border: solid transparent 1px;
+    opacity: 0.8;
+  }
+  to {
+    transform: translateY(0);
+    border: solid colors.$app-color-disabled-primary 1px;
+    opacity: 1;
+  }
+}
+
+.invalid {
+  width: 16px;
+  height: 16px;
+  background-color: rgba(colors.$app-color-danger, 0.8);
+  backdrop-filter: blur(2px);
+  border-radius: 50%;
+  animation: pulse 1s linear infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}

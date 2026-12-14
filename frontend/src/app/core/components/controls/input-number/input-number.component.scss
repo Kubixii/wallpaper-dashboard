@@ -1,0 +1,135 @@
+@use 'colors' as colors;
+@use '_images' as images;
+
+:host {
+  display: block;
+  position: relative;
+}
+
+.number-input {
+  width: calc(100% - 28px);
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: inherit;
+  outline: none;
+  border-radius: 4px;
+  border: solid colors.$app-color-primary 2px;
+  background-color: transparent;
+
+  &:focus {
+    border: solid colors.$app-color-secondary 2px;
+
+    & + .title {
+      transition:
+        top 0.1s ease-in,
+        transform 0.1s ease-in,
+        font-size 0.1s ease-in,
+        left 0.1s ease-in,
+        background-color 0.1s ease-in,
+        color 0.1s ease-in;
+    }
+  }
+
+  &:focus,
+  &:not(:placeholder-shown) {
+    & + .title {
+      top: -8px;
+      left: 8px;
+      font-size: 12px;
+      color: colors.$app-color-secondary;
+      background-color: colors.$app-color-white;
+      padding: 0 4px;
+      transform: translateY(0);
+    }
+  }
+}
+
+.arrows {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  right: 0;
+  top: 0px;
+
+  & > button {
+    position: relative;
+    background-color: rgba(colors.$app-color-primary, 0.3);
+    width: 20px;
+    height: 20px;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    &.disabled {
+      background-color: rgba(colors.$app-color-disabled-primary, 0.3);
+      cursor: default;
+
+      &:active {
+        background-color: rgba(colors.$app-color-disabled-primary, 0.3);
+      }
+    }
+
+    &:active {
+      background-color: rgba(colors.$app-color-secondary, 0.3);
+    }
+  }
+
+  & > .up-icon {
+    background-image: url(images.$img-caret-up);
+  }
+
+  & > .down-icon {
+    background-image: url(images.$img-caret-down);
+  }
+}
+
+.hasError {
+  border-color: colors.$app-color-danger !important;
+  color: rgba(colors.$app-color-danger, 0.7);
+
+  & + .title {
+    color: rgba(colors.$app-color-danger, 0.7) !important;
+  }
+}
+
+.isDisabled {
+  color: colors.$app-color-disabled-secondary;
+  border-color: rgba(colors.$app-color-disabled-secondary, 0.3);
+  background-color: rgba(colors.$app-color-disabled-primary, 0.05);
+
+  & + .title {
+    color: colors.$app-color-disabled-secondary !important;
+  }
+}
+
+.title {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  top: 50%;
+  transform: translateY(-55%);
+  left: 12px;
+  color: #999999;
+  pointer-events: none;
+  transition:
+    top 0.1s ease-in,
+    transform 0.1s ease-in,
+    font-size 0.1s ease-in,
+    left 0.1s ease-in,
+    padding 0.1s ease-in,
+    background-color 0.1s ease-in;
+}
+
+.errors-container {
+  position: absolute;
+  color: rgba(colors.$app-color-danger, 0.7);
+  left: 8px;
+  bottom: -18px;
+  width: calc(100% - 16px);
+  white-space: nowrap;
+}
+
+.error-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

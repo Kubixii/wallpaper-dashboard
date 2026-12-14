@@ -1,0 +1,45 @@
+@use 'colors' as colors;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gradient-preview {
+  height: 60px;
+}
+
+.gradient-form-container {
+  display: flex;
+  gap: 24px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.list-form {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  padding: 8px 12px;
+  transition: background-color 0.1s ease-in;
+}
+
+.color-picker-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.close-button {
+  display: flex;
+  align-self: center;
+}
+
+.is-editing {
+  background-color: rgba(colors.$app-color-primary, 0.1);
+}

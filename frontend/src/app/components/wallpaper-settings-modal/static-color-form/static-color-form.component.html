@@ -1,0 +1,8 @@
+<form [formGroup]="form()">
+  <app-input-color-picker [initialColor]="color()" (emitColor)="changeColor($event)" />
+
+  <div class="selected-color-wrapper">
+    <span> Selected color </span>
+    <div class="selected-color" [style.backgroundColor]="color()"></div>
+  </div>
+</form>

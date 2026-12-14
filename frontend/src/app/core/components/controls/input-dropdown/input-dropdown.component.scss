@@ -1,0 +1,163 @@
+@use 'colors' as colors;
+
+:host {
+  display: block;
+  position: relative;
+  width: 100%;
+}
+
+.dropdown-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 200px;
+  min-height: 36px;
+  padding: 8px 40px 8px 16px;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  font-family: inherit;
+  font-size: inherit;
+  border-radius: 4px;
+  border: solid colors.$app-color-primary 2px;
+  background-color: transparent;
+  cursor: pointer;
+
+  &.is-opened {
+    border-end-end-radius: 0;
+    border-end-start-radius: 0;
+  }
+
+  & > span {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+  }
+}
+
+.title {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 12px;
+  color: #999999;
+  pointer-events: none;
+  transition:
+    top 0.1s ease-in,
+    transform 0.1s ease-in,
+    font-size 0.1s ease-in,
+    left 0.1s ease-in,
+    padding 0.1s ease-in,
+    background-color 0.1s ease-in;
+}
+
+.dropdown-list {
+  position: absolute;
+  display: none;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 10;
+
+  border: solid colors.$app-color-primary 2px;
+  border-top: none;
+  border-end-end-radius: 4px;
+  border-end-start-radius: 4px;
+  background-color: colors.$app-color-white;
+
+  & > ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    & > li {
+      cursor: pointer;
+      padding: 8px 12px;
+
+      &:hover {
+        background-color: rgba(colors.$app-color-disabled-secondary, 0.3);
+      }
+    }
+  }
+}
+
+.dropdown-list-open {
+  animation: openDropdown 0.07s ease-in;
+}
+
+@keyframes openDropdown {
+  from {
+    max-height: 0px;
+  }
+  to {
+    min-height: 36px;
+  }
+}
+
+.is-opened {
+  max-height: 250px;
+  display: block;
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    margin-bottom: 2px;
+  }
+}
+
+.errors-container {
+  position: absolute;
+  color: rgba(colors.$app-color-danger, 0.7);
+  left: 8px;
+  bottom: -18px;
+  width: calc(100% - 16px);
+  white-space: nowrap;
+}
+
+.icon {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 12px;
+  color: #999999;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+
+  img {
+    width: 100%;
+  }
+}
+
+.has-value {
+  top: -8px;
+  left: 8px;
+  font-size: 12px;
+  color: colors.$app-color-secondary;
+  background-color: colors.$app-color-white;
+  padding: 0 4px;
+  transform: translateY(0);
+}
+
+.error-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

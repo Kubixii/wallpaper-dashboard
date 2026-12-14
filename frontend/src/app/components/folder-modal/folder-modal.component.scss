@@ -1,0 +1,44 @@
+@use 'colors' as colors;
+
+:host {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+.folder-content {
+  display: flex;
+  position: absolute;
+  background-color: rgba(colors.$app-color-white, 0.4);
+  backdrop-filter: blur(4px);
+  border: solid colors.$app-color-disabled-primary 1px;
+  border-radius: 4px;
+}
+
+.scale-up {
+  animation: scale-up 0.1s ease-in;
+}
+
+@keyframes scale-up {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.scale-down {
+  animation: scale-down 0.1s ease-in;
+}
+
+@keyframes scale-down {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(0);
+  }
+}

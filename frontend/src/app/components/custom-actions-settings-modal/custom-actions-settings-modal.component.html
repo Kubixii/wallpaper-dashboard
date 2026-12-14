@@ -1,0 +1,88 @@
+@let data = actionsResponse();
+<app-modal>
+  <app-modal-content
+    [title]="'Custom actions settings'"
+    [confirmButtonLabel]="'Close'"
+    [hasDismiss]="false"
+    (dismiss)="instance.reject()"
+    (confirm)="instance.resolve()"
+  >
+    <ng-template #modalContent>
+      <div class="actions-modal-container">
+        <div class="actions-list" [class.narrow]="actionFormVisible()">
+          @for (action of data?.actions; track action.id) {
+            <div
+              class="action-tile"
+              [class.selected]="selectedAction()?.id === action.id"
+              (click)="selectAction(action)"
+            >
+              {{ action.label }}
+              @if (action.invalid) {
+                <div class="invalid"></div>
+              }
+            </div>
+          }
+          <div
+            class="action-tile action-tile--add"
+            [class.selected]="!isEdit() && selectedAction()?.id === 'new'"
+            (click)="openAddForm()"
+          >
+            <img [src]="PLUS_CIRCLE" /> <span>Add</span>
+          </div>
+        </div>
+        @if (actionFormVisible()) {
+          <div class="action-form">
+            <form [formGroup]="form">
+              <div class="form-container">
+                <app-input-radio
+                  label="Action type"
+                  [config]="radioConfig"
+                  formControlName="type"
+                />
+                <app-input-text label="Label" formControlName="label" />
+                <app-input-text label="Command" formControlName="command" />
+                <app-input-text label="Arguments" formControlName="args" />
+                @if (form.value.type === CustomActionType.SHORTCUT) {
+                  @let icons = availableIcons();
+                  @if (icons) {
+                    <app-input-dropdown
+                      label="Icon"
+                      formControlName="icon"
+                      [possibleValues]="icons"
+                    >
+                      <!-- [value]="value" -->
+                      <ng-template let-row>
+                        <div class="dropdown-row">
+                          <div class="icon-img"><img [src]="row.iconBase64" /></div>
+                          <div class="icon-label">{{ row.name }}</div>
+                        </div>
+                      </ng-template>
+                    </app-input-dropdown>
+                  }
+                }
+              </div>
+            </form>
+            <div class="buttons">
+              @let edit = isEdit();
+              @if (edit) {
+                <button
+                  appButton
+                  class="app-button-text--danger delete-button"
+                  (click)="deleteAction()"
+                >
+                  Delete
+                </button>
+              }
+              <button appButton class="app-button-text" (click)="closeForm()">Cancel</button>
+              @if (edit) {
+                <button appButton class="app-button-primary" (click)="saveAction()">Save</button>
+              } @else {
+                <button appButton class="app-button-primary" (click)="addAction()">Add</button>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </ng-template>
+  </app-modal-content>
+</app-modal>

@@ -1,0 +1,145 @@
+@use 'colors' as colors;
+
+.icon-info {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  margin: 12px 0;
+  gap: 8px;
+}
+
+.icon-info-image > img {
+  display: block;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.actions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.custom-actions {
+  display: flex;
+  flex-direction: row;
+  flex-grow: 1;
+  gap: 12px;
+}
+
+.custom-actions-list {
+  padding-left: 12px;
+  width: 120%;
+  border-left: solid colors.$app-color-disabled-primary 1px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.action-row {
+  display: flex;
+  gap: 12px;
+  padding: 12px 8px;
+  align-items: center;
+  box-shadow: 0 0 1px 1px colors.$app-color-secondary;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.7);
+  box-sizing: border-box;
+
+  &--add {
+    cursor: pointer;
+  }
+}
+
+.delete-action {
+  cursor: pointer;
+  display: flex;
+  width: 32px;
+  margin-left: auto;
+
+  & > img {
+    display: block;
+    width: 100%;
+  }
+}
+
+.buttons-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.drag-handle {
+  cursor: grab;
+
+  & > img {
+    display: block;
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.cdk-drag-preview,
+.cdk-drag-preview * {
+  cursor: grabbing !important;
+}
+
+.cdk-drag-preview {
+  box-sizing: border-box;
+  border-radius: 2px;
+  box-shadow:
+    0 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0 8px 10px 1px rgba(0, 0, 0, 0.14),
+    0 3px 14px 2px rgba(0, 0, 0, 0.12);
+  border: solid colors.$app-color-secondary 1px;
+  overflow: hidden;
+}
+
+.cdk-drag-placeholder {
+  opacity: 0;
+}
+
+.cdk-drag-animating {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.actions-list.cdk-drop-list-dragging .action-row:not(.cdk-drag-placeholder) {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.selected-action {
+  box-shadow: 0 0 1px 1px colors.$app-color-primary;
+  background-color: rgba(colors.$app-color-primary, 0.6);
+}
+
+.expand {
+  animation: expand 0.1s ease-in-out;
+}
+
+.shrink {
+  animation: shrink 0.1s ease-in-out;
+}
+
+@keyframes expand {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 120%;
+  }
+}
+
+@keyframes shrink {
+  from {
+    width: 120%;
+  }
+  to {
+    width: 0%;
+  }
+}

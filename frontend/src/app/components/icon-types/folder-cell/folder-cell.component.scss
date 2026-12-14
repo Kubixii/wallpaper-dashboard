@@ -1,0 +1,50 @@
+@use 'colors' as colors;
+@use '_images' as images;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  margin: 0 auto;
+  cursor: pointer;
+  text-align: center;
+
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  & img {
+    display: block;
+    line-height: 4px;
+    max-width: 12px;
+    pointer-events: none;
+  }
+}
+
+.upper-row {
+  pointer-events: none;
+}
+
+.lower-row {
+  pointer-events: none;
+  display: flex;
+  gap: 2px;
+  flex-direction: row;
+}
+
+span {
+  pointer-events: none;
+  color: white;
+  text-shadow:
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
+
+  display: block;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

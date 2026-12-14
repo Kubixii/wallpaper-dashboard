@@ -1,0 +1,47 @@
+<p class="label">{{ label() }}</p>
+<div class="list-container">
+  @for (row of array.value; track $index) {
+    <div class="bar"></div>
+    <div class="controls-row" [animate.enter]="'row-appear'" [animate.leave]="'row-disappear'">
+      <div class="controls-container">
+        <ng-container
+          *ngTemplateOutlet="
+            templateRef();
+            context: { $implicit: $index + 1, index: $index, formGroup: array.controls[$index] }
+          "
+        />
+      </div>
+      <div class="delete-button">
+        <button appButton class="app-button-icon" (click)="removeRow($index)">
+          <img [ngSrc]="CLOSE_ICON" width="16" height="16" [alt]="'delete'" />
+        </button>
+      </div>
+    </div>
+  }
+  <div class="add-button-container">
+    <button appButton class="app-button-text" (click)="addRow()">
+      Add
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        fill="currentColor"
+        class="bi bi-plus-circle"
+        viewBox="0 0 16 16"
+      >
+        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+        <path
+          d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"
+        />
+      </svg>
+    </button>
+  </div>
+</div>
+@let control = ngControl?.control;
+@if (control?.errors) {
+  <div class="errors-container" [title]="control?.errors?.['error']">
+    <p class="error-text">
+      {{ control?.errors?.['error'] }}
+    </p>
+  </div>
+}

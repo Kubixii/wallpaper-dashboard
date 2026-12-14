@@ -1,0 +1,69 @@
+@use 'colors' as colors;
+@use '_images' as images;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  gap: 2px;
+  margin: 0 auto;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  cursor: pointer;
+
+  width: 100%;
+  min-width: 0;
+
+  &.icon-clicked {
+    background-color: rgba(0, 123, 255, 0.15);
+    box-shadow: 0 0 2px 2px rgba(0, 123, 255, 0.3);
+    z-index: 10;
+
+    .cell-name {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+    }
+  }
+
+  &.placeholder {
+    img,
+    span {
+      opacity: 0.7;
+    }
+  }
+}
+
+.cell-name {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  font-size: 0.75em;
+  text-align: center;
+  line-height: 1.1em;
+  color: #ffffff;
+  word-break: break-word;
+  text-shadow:
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
+
+  &.invalid {
+    position: relative;
+
+    &::before {
+      content: '';
+      display: block;
+      position: absolute;
+      width: 15px;
+      height: 15px;
+    }
+  }
+}

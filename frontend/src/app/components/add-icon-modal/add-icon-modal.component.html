@@ -1,0 +1,22 @@
+<app-modal>
+  <app-modal-content
+    [title]="'Add icon'"
+    [confirmButtonLabel]="'Add'"
+    (dismiss)="instance.reject()"
+    (confirm)="confirm()"
+  >
+    <ng-template #modalContent>
+      <div class="icons">
+        @for (icon of iconList(); track icon.id) {
+          <div
+            class="icon-wrapper"
+            [class.selected]="selectedIcon()?.id === icon.id"
+            (click)="select(icon)"
+          >
+            <app-shortcut-cell [icon]="icon" [isReadonly]="true" />
+          </div>
+        }
+      </div>
+    </ng-template>
+  </app-modal-content>
+</app-modal>

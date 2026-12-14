@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>WallpaperDashboard</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="lively" content="propertyListener" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+
+    <script>
+      window.livelyAudioListener = function (audioArray) {
+        window.dispatchEvent(new CustomEvent('lively-audio', { detail: audioArray }));
+      };
+
+      window.livelySystemInformation = function (info) {
+        try {
+          const parsed = JSON.parse(info);
+          window.dispatchEvent(new CustomEvent('lively-system', { detail: parsed }));
+        } catch (e) {}
+      };
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

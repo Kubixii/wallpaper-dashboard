@@ -1,0 +1,17 @@
+.name-row {
+  padding: 12px 0;
+}
+
+.max-dimensions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.cell-data-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  padding: 12px 0;
+}

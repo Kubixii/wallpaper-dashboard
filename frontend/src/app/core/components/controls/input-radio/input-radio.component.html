@@ -1,0 +1,28 @@
+@let control = ngControl;
+
+<span class="label">{{ label() }}</span>
+<div class="radio-container" [class.is-vertical]="isVertical()">
+  @for (input of config(); track input.value) {
+    <label class="radio-item-container">
+      <input
+        type="radio"
+        class="radio-item"
+        [class.has-error]="control?.errors"
+        [checked]="value === input.value"
+        name="radio"
+        [value]="input.value"
+        [disabled]="disabled"
+        (input)="onInput($event)"
+      />
+      <span class="radio-item-label">{{ input.label }}</span>
+    </label>
+  }
+</div>
+
+@if (control?.errors) {
+  <div class="errors-container" [title]="control?.errors?.['error']">
+    <p class="error-text">
+      {{ control?.errors?.['error'] }}
+    </p>
+  </div>
+}

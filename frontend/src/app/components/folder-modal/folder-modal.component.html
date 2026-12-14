@@ -1,0 +1,20 @@
+@if (visible()) {
+  <div
+    #element
+    class="folder-content"
+    [style.top.px]="currentY()"
+    [style.left.px]="currentX()"
+    [style.width.px]="currentWidth()"
+    [style.height.px]="currentHeight()"
+    [animate.enter]="'scale-up'"
+    [animate.leave]="'scale-down'"
+    cdkDropList
+    cdkDropListOrientation="mixed"
+    [cdkDropListData]="this.dynamicZoneConfig()?.cells"
+    (cdkDropListDropped)="onFolderDrop($event)"
+  >
+    @if (desktopZone) {
+      <ng-container *ngComponentOutlet="desktopZone; inputs: zoneInputs()"></ng-container>
+    }
+  </div>
+}

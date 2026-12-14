@@ -1,0 +1,8 @@
+<div class="bg-layer background-base" [style.backgroundImage]="baseBg()"></div>
+{{ overlayBg() }}
+<div
+  class="bg-layer background-overlay"
+  [style.backgroundImage]="overlayBg()"
+  [style.--animation-length]="animationLengthCss()"
+  [class.fade-out]="isFading()"
+></div>

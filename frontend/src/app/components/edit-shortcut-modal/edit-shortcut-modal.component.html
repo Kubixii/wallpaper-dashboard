@@ -1,0 +1,74 @@
+<app-modal>
+  <app-modal-content
+    [title]="'Edit shortcut'"
+    [confirmButtonLabel]="'Save'"
+    (dismiss)="instance.reject()"
+    (confirm)="saveIcon()"
+  >
+    @let iconInfo = iconData();
+    <ng-template #modalContent>
+      <div class="icon-info">
+        <div class="icon-info-image"><img [src]="iconInfo?.iconBase64" /></div>
+        <div class="icon-info-title">{{ iconInfo?.name }}</div>
+      </div>
+      <form [formGroup]="form" class="form">
+        <app-input-text label="Name" formControlName="name" />
+        <app-input-text label="Path" formControlName="path" />
+        <div class="custom-actions">
+          <div cdkDropList class="actions-list" (cdkDropListDropped)="drop($event)">
+            @for (action of form.value.customActions; track action.id) {
+              <div cdkDrag class="action-row">
+                <div cdkDragHandle class="drag-handle"><img [src]="GRIP_VERTICAL" /></div>
+                <div class="action-label">
+                  {{ action.label }}
+                </div>
+                <div class="delete-action" (click)="deleteAction(action.id)">
+                  <img [src]="CLOSE_ICON" />
+                </div>
+              </div>
+            }
+            <div class="action-row action-row--add" (click)="openAddAction()">
+              <img [src]="PLUS_CIRCLE" /> <span>Add</span>
+            </div>
+          </div>
+          @if (isActionsAddOpened()) {
+            <div class="custom-actions-list" [animate.enter]="'expand'" [animate.leave]="'shrink'">
+              @let actions = customActions();
+              @for (action of actions; track action.id) {
+                <div
+                  class="action-row action-row--add"
+                  [class.selected-action]="selectedAction()?.id === action.id"
+                  (click)="selectAction(action)"
+                >
+                  <div class="action-label">
+                    {{ action.label }}
+                  </div>
+                </div>
+              }
+              <div class="buttons-row">
+                <button
+                  appButton
+                  class="app-button-text--danger"
+                  type="button"
+                  (click)="closeAddAction()"
+                >
+                  Cancel
+                </button>
+
+                <button
+                  appButton
+                  type="button"
+                  class="app-button-primary"
+                  [disabled]="!selectedAction()"
+                  (click)="insertAction()"
+                >
+                  Add
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </form>
+    </ng-template>
+  </app-modal-content>
+</app-modal>

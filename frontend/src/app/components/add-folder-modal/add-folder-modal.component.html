@@ -1,0 +1,25 @@
+<app-modal>
+  <app-modal-content
+    [title]="'Add folder'"
+    [confirmButtonLabel]="'Add'"
+    (dismiss)="instance.reject()"
+    (confirm)="confirm()"
+  >
+    <ng-template #modalContent>
+      <form [formGroup]="form">
+        <div class="name-row">
+          <app-input-text formControlName="name" label="Name" />
+        </div>
+        <div class="max-dimensions-row">
+          <app-input-text formControlName="maxColumns" label="Max columns" />
+          <app-input-text formControlName="maxRows" label="Max rows" />
+        </div>
+        <div class="cell-data-row">
+          <app-input-text formControlName="cellWidth" label="Cell width" />
+          <app-input-text formControlName="cellHeight" label="Cell height" />
+          <app-input-text formControlName="cellGap" label="Cell gap" />
+        </div>
+      </form>
+    </ng-template>
+  </app-modal-content>
+</app-modal>

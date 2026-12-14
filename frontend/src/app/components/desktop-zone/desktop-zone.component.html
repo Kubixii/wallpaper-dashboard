@@ -1,0 +1,68 @@
+@let draggingCellData = draggingCell();
+
+@if (isFolder()) {
+  @for (cell of zoneConfig().cells; track cell.cell_id) {
+    <div
+      #element
+      class="grid-cell"
+      [class.drag-target-hover]="
+        cell === activeHoverCell() && draggingCellData?.id !== cell.cell_id
+      "
+      [class.is-edit-mode]="isEditMode()"
+      cdkDrag
+      cdkDragBoundary=".desktop-area"
+      [cdkDragDisabled]="!isEditMode() || cell.content_data === null"
+      [appCellDragBehavior]="cell"
+      (dragStartData)="updateDraggingCellPlaceholder(element, $event)"
+      (hoveredCellChange)="activeHoverCell.set($event)"
+      (dragEnded)="onDragEnd()"
+    >
+      <div *cdkDragPlaceholder class="grid-cell grid-cell--drag-placeholder">
+        <app-icon-wrapper
+          [cellData]="cell.content_data"
+          [cellType]="cell.content_type"
+          [isPlaceholder]="true"
+        />
+      </div>
+
+      <app-icon-wrapper [cellData]="cell.content_data" [cellType]="cell.content_type" />
+    </div>
+  }
+} @else {
+  @for (cell of zoneConfig().cells; track cell.cell_id) {
+    @if (draggingCellData?.id === cell.cell_id) {
+      <div
+        [style]="{ position: 'absolute' }"
+        [style.top.px]="draggingCellData?.y"
+        [style.left.px]="draggingCellData?.x"
+        class="grid-cell grid-cell--drag-placeholder"
+        [class.drag-target-hover]="cell === activeHoverCell()"
+      >
+        <app-icon-wrapper
+          [cellData]="cell.content_data"
+          [cellType]="cell.content_type"
+          [isPlaceholder]="true"
+        />
+      </div>
+    }
+
+    <div
+      #element
+      class="grid-cell"
+      [class.drag-target-hover]="
+        cell === activeHoverCell() && draggingCellData?.id !== cell.cell_id
+      "
+      [class.is-edit-mode]="isEditMode()"
+      cdkDrag
+      cdkDragBoundary=".desktop-area"
+      [cdkDragFreeDragPosition]="cell.dragOffset"
+      [cdkDragDisabled]="!isEditMode() || cell.content_data === null"
+      [appCellDragBehavior]="cell"
+      (dragStartData)="updateDraggingCellPlaceholder(element, $event)"
+      (hoveredCellChange)="activeHoverCell.set($event)"
+      (dragEnded)="onDragEnd()"
+    >
+      <app-icon-wrapper [cellData]="cell.content_data" [cellType]="cell.content_type" />
+    </div>
+  }
+}

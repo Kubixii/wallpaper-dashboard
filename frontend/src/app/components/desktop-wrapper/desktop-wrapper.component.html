@@ -1,0 +1,7 @@
+@for (zone of desktopConfig()?.zones; track zone.zone_id) {
+  <app-desktop-zone
+    [zoneConfig]="zone"
+    [desktopContainer]="elementRef"
+    [isEditMode]="isEditMode()"
+  />
+}

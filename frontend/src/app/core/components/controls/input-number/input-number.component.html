@@ -1,0 +1,39 @@
+@let control = ngControl;
+<input
+  type="text"
+  placeholder=""
+  [class]="{ 'number-input': true, hasError: control?.errors, isDisabled: control?.disabled }"
+  [value]="value()"
+  [disabled]="disabled"
+  (input)="onInput($event)"
+  (focus)="focus.emit($event)"
+  (blur)="onBlur()"
+/>
+<div class="title">{{ label() }}</div>
+@if (hasArrows()) {
+  <div class="arrows">
+    <button
+      appButton
+      appHoldRepeat
+      class="app-button-icon up-icon"
+      [class.disabled]="disabled"
+      [disabled]="disabled"
+      (repeat)="setValue(1)"
+    ></button>
+    <button
+      appButton
+      appHoldRepeat
+      class="app-button-icon down-icon"
+      [class.disabled]="disabled"
+      [disabled]="disabled"
+      (repeat)="setValue(-1)"
+    ></button>
+  </div>
+}
+@if (control?.errors) {
+  <div class="errors-container" [title]="control?.errors?.['error']">
+    <p class="error-text">
+      {{ control?.errors?.['error'] }}
+    </p>
+  </div>
+}

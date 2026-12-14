@@ -1,0 +1,53 @@
+<div class="color-preview" [style.backgroundColor]="color()"></div>
+
+<div class="color-picker-form">
+  <div>
+    <!-- Paleta nasycenia i jasności -->
+    <div class="palette" #palette (mousedown)="startDragPalette($event)">
+      <canvas #paletteCanvas width="256" height="256"></canvas>
+      <div class="cursor" [style.left.px]="cursorX()" [style.top.px]="cursorY()"></div>
+    </div>
+
+    <!-- Suwak barwy (Hue) -->
+    <div class="hue-slider" #hueSlider (mousedown)="startDragHue($event)">
+      <canvas #hueCanvas width="256" height="20"></canvas>
+      <div class="hue-cursor" [style.left.px]="hueCursorX()"></div>
+    </div>
+  </div>
+
+  <div class="manual-inputs">
+    <app-input-number
+      [hasArrows]="true"
+      label="Red"
+      [min]="0"
+      [max]="255"
+      [value]="r()"
+      (valueChange)="onRChange($any($event))"
+    />
+    <app-input-number
+      [hasArrows]="true"
+      label="Green"
+      [min]="0"
+      [max]="255"
+      [value]="g()"
+      (valueChange)="onGChange($any($event))"
+    />
+    <app-input-number
+      [hasArrows]="true"
+      label="Blue"
+      [min]="0"
+      [max]="255"
+      [value]="b()"
+      (valueChange)="onBChange($any($event))"
+    />
+
+    <app-input-text
+      appHexFormat
+      class="hex-input"
+      label="HEX"
+      [value]="hex()"
+      (formatHex)="onHexChange($event)"
+      (valueChange)="onHexChange($any($event))"
+    />
+  </div>
+</div>
