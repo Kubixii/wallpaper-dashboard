@@ -5,3 +5,24 @@ backend/database
 analisys
 .vscode
 .continue
+pc_client/screenSizeAgent/.vs/
+pc_client/screenSizeAgent/bin/
+pc_client/screenSizeAgent/obj/
+pc_client/screenSizeAgent/screenSizeAgent.csproj.user
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Node.js
+**/node_modules/
+**/dist/
+
+# Visual Studio
+.vs/
+*.csproj.user
+
+# .NET build artifacts
+**/bin/
+**/obj/
