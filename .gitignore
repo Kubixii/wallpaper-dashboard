@@ -26,3 +26,6 @@ pc_client/screenSizeAgent/screenSizeAgent.csproj.user
 # .NET build artifacts
 **/bin/
 **/obj/
+
+# Compiled Screen Size Agent
+pc_client/screenSizeAgentCompiled/

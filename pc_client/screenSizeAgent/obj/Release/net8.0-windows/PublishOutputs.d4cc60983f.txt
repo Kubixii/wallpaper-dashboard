@@ -1,8 +1,0 @@
-D:\Kodzenie\Angular\wallpaper-dashboard-v2\screenSizeAgentCompiled\config.json
-D:\Kodzenie\Angular\wallpaper-dashboard-v2\screenSizeAgentCompiled\ResolutionAgent.ico
-D:\Kodzenie\Angular\wallpaper-dashboard-v2\screenSizeAgentCompiled\screenSizeAgent.exe
-D:\Kodzenie\Angular\wallpaper-dashboard-v2\screenSizeAgentCompiled\screenSizeAgent.dll
-D:\Kodzenie\Angular\wallpaper-dashboard-v2\screenSizeAgentCompiled\screenSizeAgent.deps.json
-D:\Kodzenie\Angular\wallpaper-dashboard-v2\screenSizeAgentCompiled\screenSizeAgent.runtimeconfig.json
-D:\Kodzenie\Angular\wallpaper-dashboard-v2\screenSizeAgentCompiled\screenSizeAgent.pdb
-D:\Kodzenie\Angular\wallpaper-dashboard-v2\screenSizeAgentCompiled\Fleck.dll
